@@ -4,7 +4,7 @@
 
 **音频完全在本地处理，不联网、不上传云端。**
 
-![界面预览](https://modeai-lsky.ms.show/i/2026/12/29/6b336e7f5f9c8.jpg)
+<p align="center"><img src="https://modeai-lsky.ms.show/i/2026/12/29/6b336e7f5f9c8.jpg" width="320" alt="界面预览" /></p>
 
 ## 功能
 

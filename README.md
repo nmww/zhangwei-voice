@@ -4,7 +4,7 @@ An on-device, offline speech-recognition demo app for Android, powered by [TinyA
 
 **All audio is processed locally — no network, no cloud upload.**
 
-![Screenshot](https://modeai-lsky.ms.show/i/2026/12/29/6b336e7f5f9c8.jpg)
+<p align="center"><img src="https://modeai-lsky.ms.show/i/2026/12/29/6b336e7f5f9c8.jpg" width="320" alt="Screenshot" /></p>
 
 ## Features
 

@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -184,9 +185,10 @@ class VoiceController {
     }
 }
 
+@Composable
 private fun langLabel(code: String): String = when (code.lowercase()) {
-    "auto" -> "自动"
-    "zh", "zh-hans", "zh-cn", "zh-hant" -> "中文"
+    "auto" -> stringResource(R.string.lang_auto)
+    "zh", "zh-hans", "zh-cn", "zh-hant" -> stringResource(R.string.lang_zh)
     "en" -> "English"
     "es" -> "Español"
     "it" -> "Italiano"
@@ -222,10 +224,10 @@ fun VoiceScreen() {
                     engineVersion = TinyAsrEngine.version
                     langOptions = listOf("auto") + TinyAsrEngine.langs().distinct()
                 } else {
-                    loadError = "模型加载失败"
+                    loadError = context.getString(R.string.model_load_failed)
                 }
             } catch (e: Exception) {
-                loadError = e.message ?: "加载失败"
+                loadError = e.message ?: context.getString(R.string.load_failed)
             }
             loading = false
         }
@@ -241,7 +243,11 @@ fun VoiceScreen() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("TinyASR", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                    Text("端侧离线语音识别 · 音频不出设备", color = Color(0xFF8B93B0), fontSize = 12.sp)
+                    Text(
+                        stringResource(R.string.app_subtitle),
+                        color = Color(0xFF8B93B0),
+                        fontSize = 12.sp
+                    )
                 }
                 if (!loading && loadError == null) {
                     Text("v$engineVersion", color = Color(0xFF8B93B0), fontSize = 11.sp)
@@ -256,7 +262,7 @@ fun VoiceScreen() {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             CircularProgressIndicator(color = C_ACCENT)
                             Spacer(Modifier.height(12.dp))
-                            Text("正在加载离线模型…", color = Color(0xFF8B93B0))
+                            Text(stringResource(R.string.loading_models), color = Color(0xFF8B93B0))
                         }
                     }
                     Spacer(Modifier.height(24.dp))
@@ -301,7 +307,7 @@ fun VoiceScreen() {
                         ) {
                             if (controller.detectedLang != null) {
                                 Text(
-                                    "检测到语言：${langLabel(controller.detectedLang!!)}",
+                                    stringResource(R.string.detected_lang, langLabel(controller.detectedLang!!)),
                                     color = C_ACCENT_2,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium
@@ -310,8 +316,8 @@ fun VoiceScreen() {
                             }
                             if (controller.segments.isEmpty() && controller.partialText.isEmpty()) {
                                 Text(
-                                    if (controller.recording) "请说话…"
-                                    else "点击下方按钮开始说话\n试试说“上、下、左、右”来遥控小球",
+                                    if (controller.recording) stringResource(R.string.hint_speaking)
+                                    else stringResource(R.string.hint_idle),
                                     color = Color(0xFF8B93B0),
                                     fontSize = 15.sp
                                 )
@@ -416,7 +422,7 @@ fun RecordButton(controller: VoiceController, enabled: Boolean, onRequestPermiss
             contentAlignment = Alignment.Center
         ) {
             Text(
-                if (controller.recording) "停止" else "开始",
+                if (controller.recording) stringResource(R.string.btn_stop) else stringResource(R.string.btn_start),
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold

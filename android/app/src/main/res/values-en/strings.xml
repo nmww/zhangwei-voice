@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">TinyASR</string>
+    <string name="app_subtitle">On-device offline speech recognition · audio never leaves the device</string>
+    <string name="loading_models">Loading offline models…</string>
+    <string name="model_load_failed">Failed to load models</string>
+    <string name="load_failed">Load failed</string>
+    <string name="lang_auto">Auto</string>
+    <string name="lang_zh">Chinese</string>
+    <string name="detected_lang">Detected language: %1$s</string>
+    <string name="hint_speaking">Listening…</string>
+    <string name="hint_idle">Tap the button below to start speaking\nTry saying “up, down, left, right” to move the ball</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_stop">Stop</string>
+</resources>

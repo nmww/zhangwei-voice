@@ -51,6 +51,11 @@ jobs:
           cargo ndk -t arm64-v8a -o ../android/app/src/main/jniLibs build --release
           ls -R ../android/app/src/main/jniLibs
 
+      - name: Install fixed debug keystore
+        run: |
+          mkdir -p ~/.android
+          cp android/debug.keystore ~/.android/debug.keystore
+
       - name: Setup Gradle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip
@@ -74,8 +79,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
-          tag_name: v1.1.0
-          name: TinyASR v1.1.0
+          tag_name: v1.2.0
+          name: TinyASR v1.2.0
           body: |
             端侧离线语音识别演示版（TinyASR）。
             - 中文 + 英语（含西/意/葡）离线实时听写

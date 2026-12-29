@@ -240,7 +240,7 @@ fun VoiceScreen() {
             // 顶栏
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("张维语音", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                    Text("TinyASR", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                     Text("端侧离线语音识别 · 音频不出设备", color = Color(0xFF8B93B0), fontSize = 12.sp)
                 }
                 if (!loading && loadError == null) {
@@ -250,100 +250,100 @@ fun VoiceScreen() {
 
             Spacer(Modifier.height(16.dp))
 
-            if (loading) {
-                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        CircularProgressIndicator(color = C_ACCENT)
-                        Spacer(Modifier.height(12.dp))
-                        Text("正在加载离线模型…", color = Color(0xFF8B93B0))
+            when {
+                loading -> {
+                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            CircularProgressIndicator(color = C_ACCENT)
+                            Spacer(Modifier.height(12.dp))
+                            Text("正在加载离线模型…", color = Color(0xFF8B93B0))
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    RecordButton(controller, enabled = false)
+                }
+
+                loadError != null -> {
+                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                        Text(loadError!!, color = Color(0xFFFF7B7B), textAlign = TextAlign.Center)
                     }
                 }
-                Spacer(Modifier.height(24.dp))
-                RecordButton(controller, enabled = false)
-                return@Column
-            }
 
-            if (loadError != null) {
-                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                    Text(loadError!!, color = Color(0xFFFF7B7B), textAlign = TextAlign.Center)
-                }
-                return@Column
-            }
+                else -> {
+                    // 语言选择
+                    Row(Modifier.horizontalScroll(rememberScrollState())) {
+                        langOptions.forEach { code ->
+                            FilterChip(
+                                selected = controller.selectedLang == code,
+                                onClick = { controller.setLang(code) },
+                                label = { Text(langLabel(code), fontSize = 13.sp) },
+                                modifier = Modifier.padding(end = 8.dp)
+                            )
+                        }
+                    }
 
-            // 语言选择
-            Row(Modifier.horizontalScroll(rememberScrollState())) {
-                langOptions.forEach { code ->
-                    FilterChip(
-                        selected = controller.selectedLang == code,
-                        onClick = { controller.setLang(code) },
-                        label = { Text(langLabel(code), fontSize = 13.sp) },
-                        modifier = Modifier.padding(end = 8.dp)
+                    Spacer(Modifier.height(14.dp))
+
+                    BallCanvas(controller.ball, controller.amplitude)
+
+                    Spacer(Modifier.height(14.dp))
+
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color(0xFF1B2237)
+                    ) {
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(16.dp)
+                        ) {
+                            if (controller.detectedLang != null) {
+                                Text(
+                                    "检测到语言：${langLabel(controller.detectedLang!!)}",
+                                    color = C_ACCENT_2,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                                Spacer(Modifier.height(8.dp))
+                            }
+                            if (controller.segments.isEmpty() && controller.partialText.isEmpty()) {
+                                Text(
+                                    if (controller.recording) "请说话…"
+                                    else "点击下方按钮开始说话\n试试说“上、下、左、右”来遥控小球",
+                                    color = Color(0xFF8B93B0),
+                                    fontSize = 15.sp
+                                )
+                            } else {
+                                controller.segments.forEach { seg ->
+                                    Text(seg, color = Color(0xFFE6E9F5), fontSize = 17.sp, lineHeight = 26.sp)
+                                    Spacer(Modifier.height(6.dp))
+                                }
+                                if (controller.partialText.isNotEmpty()) {
+                                    Text(controller.partialText, color = C_ACCENT_2, fontSize = 17.sp, lineHeight = 26.sp)
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(16.dp))
+
+                    WaveBar(controller.amplitude, controller.recording)
+
+                    Spacer(Modifier.height(16.dp))
+
+                    RecordButton(
+                        controller,
+                        enabled = hasPermission,
+                        onRequestPermission = { permLauncher.launch(Manifest.permission.RECORD_AUDIO) }
                     )
-                }
-            }
 
-            Spacer(Modifier.height(14.dp))
-
-            // 语音遥控小球
-            BallCanvas(controller.ball, controller.amplitude)
-
-            Spacer(Modifier.height(14.dp))
-
-            // 识别结果卡片
-            Surface(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                shape = RoundedCornerShape(18.dp),
-                color = Color(0xFF1B2237)
-            ) {
-                Column(
-                    Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp)
-                ) {
-                    if (controller.detectedLang != null) {
-                        Text(
-                            "检测到语言：${langLabel(controller.detectedLang!!)}",
-                            color = C_ACCENT_2,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    if (controller.segments.isEmpty() && controller.partialText.isEmpty()) {
-                        Text(
-                            if (controller.recording) "请说话…"
-                            else "点击下方按钮开始说话\n试试说“上、下、左、右”来遥控小球",
-                            color = Color(0xFF8B93B0),
-                            fontSize = 15.sp
-                        )
-                    } else {
-                        controller.segments.forEach { seg ->
-                            Text(seg, color = Color(0xFFE6E9F5), fontSize = 17.sp, lineHeight = 26.sp)
-                            Spacer(Modifier.height(6.dp))
-                        }
-                        if (controller.partialText.isNotEmpty()) {
-                            Text(controller.partialText, color = C_ACCENT_2, fontSize = 17.sp, lineHeight = 26.sp)
-                        }
+                    Spacer(Modifier.height(8.dp))
+                    controller.errorMsg?.let {
+                        Text(it, color = Color(0xFFFF7B7B), fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     }
                 }
-            }
-
-            Spacer(Modifier.height(16.dp))
-
-            WaveBar(controller.amplitude, controller.recording)
-
-            Spacer(Modifier.height(16.dp))
-
-            RecordButton(
-                controller,
-                enabled = hasPermission,
-                onRequestPermission = { permLauncher.launch(Manifest.permission.RECORD_AUDIO) }
-            )
-
-            Spacer(Modifier.height(8.dp))
-            controller.errorMsg?.let {
-                Text(it, color = Color(0xFFFF7B7B), fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
         }
     }

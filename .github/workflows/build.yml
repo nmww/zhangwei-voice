@@ -74,8 +74,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
-          tag_name: v1.0.0
-          name: 张维语音 v1.0.0
+          tag_name: v1.1.0
+          name: TinyASR v1.1.0
           body: |
             端侧离线语音识别演示版（TinyASR）。
             - 中文 + 英语（含西/意/葡）离线实时听写

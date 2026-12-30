@@ -1,5 +1,7 @@
 # TinyASR Voice
 
+[![APK downloads](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?label=APK%20downloads)](https://github.com/nmww/zhangwei-voice/releases/latest)
+
 An on-device, offline speech-recognition demo app for Android, powered by [TinyASR](https://github.com/dkaraush/tinyasr) (Zipformer + INT4 quantization).
 
 **All audio is processed locally — no network, no cloud upload.**
@@ -19,6 +21,22 @@ An on-device, offline speech-recognition demo app for Android, powered by [TinyA
 ## Download
 
 Get the latest APK from [Releases](https://github.com/nmww/zhangwei-voice/releases/latest).
+
+**Using it?** Take 20 seconds to register your device so we know how many people use it:
+
+- [Usage registry form](https://modeai-quickform.ms.show/p/QCtyZxqV4GD)
+- [Live dashboard](https://modeai-quickform.ms.show/p/QCtyZxqV4GD/screen)
+
+## Project stats
+
+<!-- STATS:START -->
+_Updated 2026-12-30_
+
+- **APK downloads:** 19
+- **Repository views (last 14 days):** 0 (0 unique)
+- **Clones (last 14 days):** 0 (0 unique)
+- **Usage registry submissions:** 0
+<!-- STATS:END -->
 
 ## Tech stack
 

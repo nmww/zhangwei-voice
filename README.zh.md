@@ -1,5 +1,7 @@
 # TinyASR 语音
 
+[![APK 下载量](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?label=APK%20downloads)](https://github.com/nmww/zhangwei-voice/releases/latest)
+
 端侧离线语音识别 Android 应用，基于 [TinyASR](https://github.com/dkaraush/tinyasr)（Zipformer + INT4 量化）。
 
 **音频完全在本地处理，不联网、不上传云端。**
@@ -19,6 +21,22 @@
 ## 下载
 
 最新 APK 见 [Releases](https://github.com/nmww/zhangwei-voice/releases/latest)。
+
+**在用？** 花 20 秒登记一下设备，让作者知道有多少人在用：
+
+- [使用登记表](https://modeai-quickform.ms.show/p/QCtyZxqV4GD)
+- [实时数据大屏](https://modeai-quickform.ms.show/p/QCtyZxqV4GD/screen)
+
+## 项目数据
+
+<!-- STATS:START -->
+_更新于 2026-12-30_
+
+- **APK 下载：** 19
+- **仓库浏览（近 14 天）：** 0（0 位独立访客）
+- **克隆（近 14 天）：** 0（0 位独立克隆者）
+- **使用登记提交：** 0
+<!-- STATS:END -->
 
 ## 技术栈
 

@@ -1,7 +1,9 @@
 package com.zhangwei.voice
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,7 +27,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -33,7 +34,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import kotlin.math.sqrt
 
 private val C_BG_TOP = Color(0xFF141A2E)
@@ -200,8 +205,8 @@ private fun langLabel(code: String): String = when (code.lowercase()) {
 @Composable
 fun VoiceScreen() {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val controller = remember { VoiceController() }
+    var showFeedback by remember { mutableStateOf(false) }
 
     var loading by remember { mutableStateOf(true) }
     var loadError by remember { mutableStateOf<String?>(null) }
@@ -353,7 +358,7 @@ fun VoiceScreen() {
                     }
 
                     TextButton(
-                        onClick = { uriHandler.openUri("https://modeai-quickform.ms.show/p/QCtyZxqV4GD") },
+                        onClick = { showFeedback = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(stringResource(R.string.registry_link), color = C_ACCENT_2, fontSize = 12.sp)
@@ -361,6 +366,109 @@ fun VoiceScreen() {
                 }
             }
         }
+    }
+
+    if (showFeedback) {
+        FeedbackDialog(onDismiss = { showFeedback = false }, controller = controller)
+    }
+}
+
+@Composable
+fun FeedbackDialog(onDismiss: () -> Unit, controller: VoiceController) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var rating by remember { mutableStateOf(5) }
+    var feedback by remember { mutableStateOf("") }
+    var submitting by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val langText = langLabel(controller.detectedLang ?: controller.selectedLang)
+
+    AlertDialog(
+        onDismissRequest = { if (!submitting) onDismiss() },
+        title = { Text(stringResource(R.string.feedback_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.feedback_rating), color = Color(0xFF8B93B0), fontSize = 13.sp)
+                Spacer(Modifier.height(6.dp))
+                Row {
+                    for (i in 1..5) {
+                        Text(
+                            if (i <= rating) "★" else "☆",
+                            color = if (i <= rating) Color(0xFFFFC94D) else Color(0xFF8B93B0),
+                            fontSize = 30.sp,
+                            modifier = Modifier
+                                .padding(end = 6.dp)
+                                .clickable { rating = i }
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedTextField(
+                    value = feedback,
+                    onValueChange = { feedback = it },
+                    placeholder = { Text(stringResource(R.string.feedback_hint)) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (error != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(error!!, color = Color(0xFFFF7B7B), fontSize = 12.sp)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = !submitting,
+                onClick = {
+                    submitting = true
+                    error = null
+                    scope.launch {
+                        val ok = withContext(Dispatchers.IO) {
+                            submitFeedback(context, rating, feedback, langText)
+                        }
+                        submitting = false
+                        if (ok) onDismiss() else error = context.getString(R.string.feedback_failed)
+                    }
+                }
+            ) {
+                Text(if (submitting) stringResource(R.string.feedback_sending) else stringResource(R.string.feedback_submit))
+            }
+        },
+        dismissButton = {
+            TextButton(enabled = !submitting, onClick = onDismiss) {
+                Text(stringResource(R.string.btn_cancel))
+            }
+        }
+    )
+}
+
+/** 提交反馈：用户只填评分和感受，设备/系统/语言/App 版本自动带上。 */
+private fun submitFeedback(context: Context, rating: Int, feedback: String, langText: String): Boolean {
+    return try {
+        val versionName = context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
+        val device = (Build.MANUFACTURER + " " + Build.MODEL).trim()
+        val os = "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ") · TinyASR " + versionName
+        val payload = JSONObject()
+            .put("评分/Rating", rating.toString())
+            .put("使用感受/Feedback", feedback.trim())
+            .put("手机型号/Device", device)
+            .put("系统版本/Android", os)
+            .put("使用语言/Language", langText)
+            .put("昵称/Nickname", "Android 用户")
+        val conn = URL("https://modeai-quickform.ms.show/api/QCtyZxqV4GD").openConnection() as HttpURLConnection
+        try {
+            conn.requestMethod = "POST"
+            conn.doOutput = true
+            conn.connectTimeout = 15000
+            conn.readTimeout = 15000
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            conn.setRequestProperty("User-Agent", "TinyASR-Android/" + versionName)
+            conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+            conn.responseCode in 200..299
+        } finally {
+            conn.disconnect()
+        }
+    } catch (e: Exception) {
+        false
     }
 }
 

@@ -11,5 +11,12 @@
     <string name="hint_idle">Tap the button below to start speaking\nTry saying “up, down, left, right” to move the ball</string>
     <string name="btn_start">Start</string>
     <string name="btn_stop">Stop</string>
-    <string name="registry_link">Usage registry / Feedback</string>
+    <string name="registry_link">Feedback</string>
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_rating">Rating</string>
+    <string name="feedback_hint">Tell us what you think (optional)</string>
+    <string name="feedback_submit">Submit</string>
+    <string name="feedback_sending">Sending…</string>
+    <string name="feedback_failed">Failed to submit, please try again</string>
+    <string name="btn_cancel">Cancel</string>
 </resources>

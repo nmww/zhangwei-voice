@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -199,6 +200,7 @@ private fun langLabel(code: String): String = when (code.lowercase()) {
 @Composable
 fun VoiceScreen() {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val controller = remember { VoiceController() }
 
     var loading by remember { mutableStateOf(true) }
@@ -348,6 +350,13 @@ fun VoiceScreen() {
                     Spacer(Modifier.height(8.dp))
                     controller.errorMsg?.let {
                         Text(it, color = Color(0xFFFF7B7B), fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    }
+
+                    TextButton(
+                        onClick = { uriHandler.openUri("https://modeai-quickform.ms.show/p/QCtyZxqV4GD") },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.registry_link), color = C_ACCENT_2, fontSize = 12.sp)
                     }
                 }
             }

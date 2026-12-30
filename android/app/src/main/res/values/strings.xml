@@ -11,4 +11,5 @@
     <string name="hint_idle">点击下方按钮开始说话\n试试说「上、下、左、右」来遥控小球</string>
     <string name="btn_start">开始</string>
     <string name="btn_stop">停止</string>
+    <string name="registry_link">使用登记 / 反馈</string>
 </resources>

@@ -33,6 +33,8 @@ Get the latest APK from [Releases](https://github.com/nmww/zhangwei-voice/releas
 _Updated 2026-12-30_
 
 - **APK downloads:** 19
+- **Repository views (last 14 days):** 0 (0 unique)
+- **Clones (last 14 days):** 0 (0 unique)
 - **Usage registry submissions:** 0
 <!-- STATS:END -->
 

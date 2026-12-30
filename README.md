@@ -1,6 +1,14 @@
 # TinyASR Voice
 
-[![APK downloads](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?label=APK%20downloads)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![APK downloads](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?style=flat-square&label=APK%20downloads)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![Release](https://img.shields.io/github/v/release/nmww/zhangwei-voice?style=flat-square&label=release)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![Stars](https://img.shields.io/github/stars/nmww/zhangwei-voice?style=flat-square)](https://github.com/nmww/zhangwei-voice/stargazers)
+[![Build](https://img.shields.io/github/actions/workflow/status/nmww/zhangwei-voice/build.yml?style=flat-square&label=build)](https://github.com/nmww/zhangwei-voice/actions/workflows/build.yml)
+[![License](https://img.shields.io/github/license/nmww/zhangwei-voice?style=flat-square)](https://github.com/nmww/zhangwei-voice/blob/main/LICENSE)
+
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-edition%202024-000000?style=flat-square&logo=rust&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-1.9.22-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 
 An on-device, offline speech-recognition demo app for Android, powered by [TinyASR](https://github.com/dkaraush/tinyasr) (Zipformer + INT4 quantization).
 

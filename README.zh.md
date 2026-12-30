@@ -1,6 +1,14 @@
 # TinyASR 语音
 
-[![APK 下载量](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?label=APK%20downloads)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![APK 下载量](https://img.shields.io/github/downloads/nmww/zhangwei-voice/total?style=flat-square&label=APK%20%E4%B8%8B%E8%BD%BD)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![最新版本](https://img.shields.io/github/v/release/nmww/zhangwei-voice?style=flat-square&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/nmww/zhangwei-voice/releases/latest)
+[![Stars](https://img.shields.io/github/stars/nmww/zhangwei-voice?style=flat-square)](https://github.com/nmww/zhangwei-voice/stargazers)
+[![构建](https://img.shields.io/github/actions/workflow/status/nmww/zhangwei-voice/build.yml?style=flat-square&label=%E6%9E%84%E5%BB%BA)](https://github.com/nmww/zhangwei-voice/actions/workflows/build.yml)
+[![许可证](https://img.shields.io/github/license/nmww/zhangwei-voice?style=flat-square&label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](https://github.com/nmww/zhangwei-voice/blob/main/LICENSE)
+
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-edition%202024-000000?style=flat-square&logo=rust&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-1.9.22-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 
 端侧离线语音识别 Android 应用，基于 [TinyASR](https://github.com/dkaraush/tinyasr)（Zipformer + INT4 量化）。
 

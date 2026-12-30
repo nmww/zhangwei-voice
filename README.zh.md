@@ -71,6 +71,16 @@ rust/     Rust JNI 桥（依赖 tinyasr + jni）
 android/  Android 应用（Kotlin + Compose）
 ```
 
+## Gitee 镜像
+
+同步镜像到 Gitee：[markets2022/zhangwei-voice](https://gitee.com/markets2022/zhangwei-voice)
+
+[![Gitee stars](https://img.shields.io/gitee/stars/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/stargazers)
+[![Gitee forks](https://img.shields.io/gitee/forks/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/members)
+[![Gitee watchers](https://img.shields.io/gitee/watchers/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice)
+[![Gitee license](https://img.shields.io/gitee/license/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/blob/master/LICENSE)
+[![Gitee issues](https://img.shields.io/gitee/issues/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/issues)
+
 ## 许可
 
 本项目（含集成的模型）遵循 **GPL-3.0-or-later**，见 [LICENSE](LICENSE)。TinyASR 及模型版权归原作者（Telegram）。语音活动检测使用 [Silero VAD](https://github.com/snakers4/silero-vad)（MIT）。

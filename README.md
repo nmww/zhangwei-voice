@@ -71,6 +71,16 @@ rust/     Rust JNI bridge (tinyasr + jni)
 android/  Android app (Kotlin + Compose)
 ```
 
+## Gitee mirror
+
+Also mirrored to Gitee: [markets2022/zhangwei-voice](https://gitee.com/markets2022/zhangwei-voice)
+
+[![Gitee stars](https://img.shields.io/gitee/stars/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/stargazers)
+[![Gitee forks](https://img.shields.io/gitee/forks/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/members)
+[![Gitee watchers](https://img.shields.io/gitee/watchers/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice)
+[![Gitee license](https://img.shields.io/gitee/license/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/blob/master/LICENSE)
+[![Gitee issues](https://img.shields.io/gitee/issues/markets2022/zhangwei-voice?style=flat-square)](https://gitee.com/markets2022/zhangwei-voice/issues)
+
 ## License
 
 GPL-3.0-or-later (see [LICENSE](LICENSE)). TinyASR and its models are Copyright Telegram. Voice activity detection uses [Silero VAD](https://github.com/snakers4/silero-vad) (MIT).

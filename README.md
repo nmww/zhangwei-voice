@@ -38,11 +38,11 @@ Get the latest APK from [Releases](https://github.com/nmww/zhangwei-voice/releas
 ## Project stats
 
 <!-- STATS:START -->
-_Updated 2027-01-01_
+_Updated 2027-01-02_
 
-- **APK downloads:** 79
-- **Repository views (last 14 days):** 186 (50 unique)
-- **Clones (last 14 days):** 199 (90 unique)
+- **APK downloads:** 113
+- **Repository views (last 14 days):** 298 (77 unique)
+- **Clones (last 14 days):** 235 (109 unique)
 - **Usage registry submissions:** 11
 <!-- STATS:END -->
 
